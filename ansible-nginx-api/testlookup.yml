@@ -1,0 +1,8 @@
+- hosts: localhost
+  gather_facts: no
+  vars:
+    ssh_key: "{{ lookup('pipe','python3 get_vault_key.py') }}"
+  tasks:
+    - name: Debug
+      ansible.builtin.debug:
+        msg: "{{ ssh_key }}"

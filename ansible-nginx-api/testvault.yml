@@ -1,0 +1,35 @@
+---
+- name: Fetch Vault key and fix formatting
+  hosts: all
+  gather_facts: false
+  become: false
+  vars:
+    ansible_user: ubuntu
+    temp_private_key: /tmp/aws_key.pem
+
+  tasks:
+    - name: Fetch Vault private key
+      set_fact:
+        vault_private_key: "{{ lookup('community.hashi_vault.hashi_vault',
+                                       secret='secret/aws-key',
+                                       field='private_key',
+                                       url='http://127.0.0.1:8200',
+                                       token=lookup('env','VAULT_TOKEN'),
+                                       engine='kv-v2') }}"
+
+    - name: Write raw Vault key to temporary file
+      copy:
+        content: "{{ vault_private_key }}"
+        dest: "{{ temp_private_key }}.raw"
+        mode: '0600'
+
+    - name: Fix escaped newlines using sed
+      shell: "sed -i 's/\\\\n/\\n/g' {{ temp_private_key }}.raw && mv {{ temp_private_key }}.raw {{ temp_private_key }}"
+      args:
+        executable: /bin/bash
+
+    - name: Test connectivity
+      ansible.builtin.ping:
+      vars:
+        ansible_ssh_private_key_file: "{{ temp_private_key }}"
+        ansible_user: ubuntu
