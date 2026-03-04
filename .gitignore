@@ -1,0 +1,20 @@
+# Terraform
+.terraform/
+crash.log
+override.tf
+override.tf.json
+
+# Python / Flask
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.env
+
+# SSH / Keys
+*.pem
+
+# VSCode / IDE
+.vscode/
+.idea/
