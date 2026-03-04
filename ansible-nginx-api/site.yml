@@ -1,0 +1,9 @@
+- hosts: api
+  become: true
+  roles:
+    - api
+
+- hosts: nginx
+  become: true
+  roles:
+    - nginx

@@ -1,0 +1,25 @@
+---
+- hosts: ubuntu2
+  become: yes
+
+  tasks:
+    - name: update repository (sudo apt update)
+      apt:
+        update_cache: yes
+
+    - name: install apache2 (sudo apt install apache2)
+      apt:
+        name: apache2
+        state: present
+
+    - name: copy webdata to target servers (sudo scp -r local target_path)
+      copy:
+        src: /home/sathish/test/inventory
+        dest: /home/ansible/
+
+    - name: service apache2
+      service:
+        name: apache2
+        state: started
+        enabled: yes  
+
