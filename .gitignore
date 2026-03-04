@@ -11,6 +11,7 @@ __pycache__/
 *.pyd
 *.log
 *.env
+*.exe
 
 # SSH / Keys
 *.pem
