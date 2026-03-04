@@ -1,8 +1,8 @@
 # Terraform
-.terraform/
-crash.log
-override.tf
-override.tf.json
+terra*/.terraform/
+terra*/crash.log
+terra*/override.tf
+terra*/override.tf.json
 
 # Python / Flask
 __pycache__/
